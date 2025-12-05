@@ -39,13 +39,7 @@
     "db:diagram": "ts-node ./node_modules/.bin/typeorm-uml ormconfig-default.ts -d ormconfig-default.ts -d docs/ERD.png",
     "prepare": "husky install",
     "check-node-version": "node ./node_modules/.bin/check-node-version",
-    "prebuild": "npm run check-node-version && rimraf dist && npm run lint",
-    "presetup": "npm run check-node-version",
-    "prestart": "npm run check-node-version",
-    "prestart:dev": "npm run check-node-version",
-    "pretest": "npm run check-node-version",
-    "preinstall": "mkdir -p node_modules && touch ./node_modules/.metadata_never_index",
-    "postinstall": "npm run check-node-version",
+    "prebuild": "rimraf dist && npm run lint",
     "release": "standard-version"
   },
   "dependencies": {

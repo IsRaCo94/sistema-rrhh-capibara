@@ -36,7 +36,7 @@ export class usuario1611171041790 implements MigrationInterface {
         ciudadaniaDigital: true,
         contrasena: pass,
         intentos: 0,
-        usuario: administrador.usuario,
+        usuario: administrador.nombreUsuario,
         correoElectronico: administrador.correoElectronicoInstitucional,
         idPersona: idPersona,
         estado: Status.ACTIVE,

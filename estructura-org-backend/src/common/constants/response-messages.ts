@@ -1,0 +1,130 @@
+// response messages
+
+export enum Messages {
+  // Excepciones genéricas
+  EXCEPTION_BAD_REQUEST = 'La solicitud no se puede completar debido a errores de validación.',
+  EXCEPTION_UNAUTHORIZED = 'Usuario no autorizado.',
+  EXCEPTION_FORBIDDEN = 'No tienes permiso para realizar la acción sobre el recurso solicitado.',
+  EXCEPTION_NOT_FOUND = 'Recurso no encontrado.',
+  EXCEPTION_PRECONDITION_FAILED = 'La solicitud no cumple con una condición previa.',
+  EXCEPTION_DEFAULT = 'Ocurrió un error desconocido.',
+  EXCEPTION_REFRESH_TOKEN_NOT_FOUND = 'Sesión finalizada.',
+  EXCEPTION_REFRESH_TOKEN_EXPIRED = 'Sesión expirada por inactividad.',
+  EXCEPTION_TOKEN_REVOKED = 'Token inválido',
+  EXCEPTION_REFRESH_TOKEN_COUNT_EXCEEDED = 'Limite de emisión de token excedido.',
+  EXCEPTION_INTERNAL_SERVER_ERROR = 'Ocurrió un error interno.',
+  EXCEPTION_OWN_ACCOUNT_ACTION = 'No tienes permiso para realizar esta acción en tu propia cuenta.',
+
+  // Mensajes de éxito genéricos
+  SUCCESS_DEFAULT = '¡Tarea completada con éxito!',
+  SUCCESS_LIST = 'Registros obtenidos con éxito.',
+  SUCCESS_CREATE = 'Registro creado con éxito.',
+  SUCCESS_UPDATE = 'Registro actualizado con éxito.',
+  SUCCESS_DELETE = 'Registro eliminado con éxito.',
+
+  // Mensajes de lógica de negocios
+  SUCCESS_RESTART_PASSWORD = 'Se ha enviado una nueva contraseña por correo.',
+  SUCCESS_RESEND_MAIL_ACTIVATION = 'Se ha enviado un nuevo correo de activación.',
+  SUCCESS_ACCOUNT_UNLOCK = 'Cuenta desbloqueada exitosamente.',
+  INVALID_USER_CREDENTIALS = 'Credenciales de usuario inválidas.',
+  NO_PERMISSION_USER = 'El usuario no tiene roles asignados.',
+  INACTIVATION_NOT_ALLOWED = 'No puede inactivarse a sí mismo.',
+  INVALID_USER = 'El usuario no existe o no tiene un estado válido.',
+  INVALID_CREDENTIALS = 'Credenciales incorrectas.',
+  INACTIVE_USER = 'El usuario está inactivo.',
+  PENDING_USER = 'El usuario está pendiente de activación. Revisa tu correo electrónico.',
+  INACTIVE_PERSON = 'El registro de persona está inactivo.',
+  INVALID_PASSWORD_SCORE = 'La nueva contraseña no cumple con el nivel de seguridad necesario.',
+  USER_BLOCKED = 'El usuario ha sido bloqueado debido a demasiados intentos fallidos de inicio de sesión. Revisa tu correo electrónico.',
+  SUBJECT_EMAIL_ACCOUNT_ACTIVE = 'Generación de credenciales.',
+  SUBJECT_EMAIL_ACCOUNT_RECOVERY = 'Revisa tu bandeja de correo. Enviamos un enlace para que puedas recuperar tu cuenta.',
+  SUBJECT_EMAIL_ACCOUNT_RESET = 'Restauración de contraseña.',
+  SUBJECT_EMAIL_ACCOUNT_LOCKED = 'Bloqueo temporal de cuenta.',
+  EXISTING_USER = 'Ya existe un usuario registrado con el mismo número de documento.',
+  EXISTING_EMAIL = 'Ya existe un usuario registrado con el mismo correo electrónico.',
+  INVALID_EMAIL = 'Correo electrónico invalido.',
+  NEW_USER_ACCOUNT = '¡Usuario creado exitosamente!',
+  NEW_USER_ACCOUNT_VERIFY = 'Activación de cuenta.',
+  ACCOUNT_ACTIVED_SUCCESSFULLY = '¡Activación de cuenta exitosa!',
+  NO_PERMISSION_FOUND = 'Rol no encontrado.',
+  ERROR_CIUDADANIA_USER = 'Problemas al registrar el usuario a través de Ciudadanía Digital.',
+  CIUDADANO_ELIMINADO = 'El administrador del sistema desactivó el usuario. Comuníquese con el administrador para ser activado nuevamente.',
+
+  // Parámetros
+  REPEATED_PARAMETER = 'Parámetro repetido.',
+
+  // Organismos
+  UNIDAD_ORGANIZACIONAL_NOT_FOUND = 'Organismo no encontrado o no contiene un estado valido',
+  UNIDAD_ORGANIZACIONAL_ALREADY_INACTIVE = 'El organismo ya se encuentra inactivo.',
+  UNIDAD_ORGANIZACIONAL_ALREADY_ACTIVE = 'El organismo ya se encuentra activo.',
+  NAME_ALREADY_EXISTS_UNIDAD_ORGANIZACIONAL = 'Ya existe un organismo con el mismo nombre.',
+  SIGLA_ALREADY_EXISTS_UNIDAD_ORGANIZACIONAL = 'Ya existe un organismo con la misma sigla.',
+  UNIDAD_ORGANIZACIONAL_INICIAL_ALREADY_EXISTS = 'Ya se configuró un organismo inicial.',
+  UNIDAD_ORGANIZACIONAL_SUCCESS_INACTIVE = 'Organismo inactivado exitosamente con sus dependientes.',
+  UNIDAD_ORGANIZACIONAL_PADRE_INACTIVO = 'El organismo padre se encuentra inactivo.',
+  UNIDAD_ORGANIZACIONAL_SAME_FATHER = 'No puede seleccionar como padre a la misma unidad',
+  UNIDAD_ORGANIZACIONAL_WRONG_FATHER = 'No existe el organismo padre o este no pertenece a la gestión.',
+  UNIDAD_ORGANIZACIONAL_NODE = 'La unidad organizacional no puede tener padre',
+  UNIDAD_ORGANIZACIONAL_NOT_ID_FATHER = 'El organismo padre es requerido',
+  // Regionales
+  REGIONAL_NOT_FOUND = 'Regional no encontrada o no contiene un estado valido',
+  NOT_SOMEONE_REGIONAL = 'No hay ninguna regional asociada a esta gestion',
+  REGIONAL_NOT_PROPERTY = 'La regional no pertenece a la gestion',
+
+  // Entidades
+  ENTIDAD_ALREADY_EXISTS = 'Ya existe una entidad configurada.',
+  ENTIDAD_NOT_FOUND = 'Entidad no configurada.',
+  UNIDAD_ORGANIZACIONAL_CYCLIC_DEPENDENCY = 'No puede seleccionar como padre a una unidad que es dependiente de la unidad actual.',
+
+  // Escalas Salariales
+  ESCALA_SALARIAL_NOT_FOUND = 'No se encontró la escala salarial.',
+  ESCALA_SALARIAL_NIVEL_ALREADY_EXISTS = 'Ya existe un nivel salarial con el mismo valor.',
+  ESCALA_SALARIAL_CARGO_ALREADY_EXISTS = 'Ya existe una escala salarial con el mismo cargo.',
+  ESCALA_SALARIAL_CANNOT_INACTIVATE = 'No se puede inactivar la escala salarial porque debe haber al menos una activa.',
+  ESCALA_SALARIAL_INACTIVE = 'El cargo está inactivo.',
+
+  // Puestos
+  PUESTO_NOT_FOUND = 'Puesto no encontrado.',
+  PUESTO_ALREADY_NAME_EXISTS = 'Ya existe un puesto con el mismo nombre.',
+  PUESTO_FRECUENCY_LIMIT = 'Se alcanzó el límite de frecuencia para el cargo seleccionado.',
+  PUESTO_CANNOT_INACTIVATE = 'No se puede inactivar el puesto porque debe haber por lo menos uno activo.',
+
+  // Estructura organizacional
+  ORGANIGRAMA_NOT_FOUND = 'No existe el Organigrana',
+  ORGANIGRAMA_NOT_DELETE = 'No se puede eliminar organigrama, tiene unidades y asignaciones de puestos asociadas',
+  ORGANIZACIONTAL_UNIT_NOT_FOUND = 'No se encontró la unidad organizacional',
+  ORGANIZACIONTAL_ROOT_FOUND = 'No se encontró el nodo superior de la jerárquica',
+  ORGANIZACIONTAL_NOT_ALLOW_HAS_NEW_ROOT = 'No es permitido tener un nuevo nodo superior de la jerárquica',
+  ORGANIZACIONTAL_NOT_ELABORACION = 'El organigrama no se encuentra en estado Elaboracion',
+  ORGANIZACIONTAL_NOT_REVISION = 'El organigrama no se encontró o no se encuentra en estado de REVISION',
+  HAS_CHILDRENS = 'La unidad organizacional tiene unidades que dependen de ella.',
+  DEPENDED_ON_OTHER_TABLE = 'La unidad organizacional tiene depencia en otra tabla.',
+  ROOT_NOT_BE_DELETED = 'La unidad organizacional raiz no puede ser eliminada.',
+  ASIGNACION_PUESTO_NOT_FOUND = 'No existe la asignación de puesto',
+  UNIDAD_ORGANIZACIONAL_UPDATE_FAILED = 'La actualizacion en unidad organizacional fallo',
+  UNIDAD_ORGANIZACIONAL_CREATE_FAILED = 'La creación en unidad organizacional fallo',
+  EXISTING_SIGLA_UNIDAD_ORGANIZACIONAL = 'Ya existe la sigla.',
+  EXISTING_NOMBRE_UNIDAD_ORGANIZACIONAL = 'Ya existe el nombre.',
+  DUPLICATE_NRO_ITEM_CARGO_UNIDAD_ORGANIZACIONAL = 'Ya existe un cargo con el mismo número de item en la unidad organizacional',
+  EXISTING_NRO_ASIGNACION_DE_PUESTOS = 'Ya exsite el nro de item en la asignación de puesto',
+  NOT_FOUND_USUARIO_ASIGNACION_DE_PUESTO = 'No se encontro el usuario asignación de puesto',
+  NOT_ALLOW_UPDATE_ASIGNACION_DE_PUESTO = 'No se puede actualizar la asignación de puesto aprobada, rechazada u otra gestion',
+  CARGO_OUT_OF_BOUNDARY = 'Se alcanzó la frecuencia limite para este puesto',
+  OUT_OF_LIMITS_QUANTITY = 'Has excedido la cantidad permitida.',
+  UNIDAD_ORGANIZACIONAL_NOT_DELETE_USER = 'No es posible eliminar el puesto ya que esta asignado a ',
+  PUESTO_USUARIO_EXIST = 'La persona ya tiene un puesto asignado',
+  NOT_FOUND_GESTION = 'No existe la gestion',
+
+  //Organigrama
+  NOT_FOUND_ORGANIGRAMA = 'No existe el Organigrama',
+
+  GESTION_TIPE_NACIONAL = 'Esta funcion solo es para una gestion de tipo nacional',
+  GESTION_NOT_FOUND = 'Gestion no encontrada',
+  NUMBER_NEGATIVE = 'El grado del nivel no debe ser negativo',
+  NIVEL_EXISTS = 'Ya existe un nivel con el mismo grado',
+  UNIDAD_ORGANIZACIONAL_NIVEL_EJECUTIVO_EXISTS_ = 'No puedes asignar el grado [%] a esta unidad',
+  NOT_FOUND_NIVEL = 'NIVEL NO ENCONTRADO O NO PERTENCE A LA GESTION',
+  ESTADO_INVALIDO_DOCUMENTO = 'No se puede eliminar el documento con estado',
+  DOCUMENT_NOT_FOUND = 'No se encontro el documento adjunto.',
+  EXTENSION_NO_VALIDA = 'La extensión del archivo no es un formato valido',
+}

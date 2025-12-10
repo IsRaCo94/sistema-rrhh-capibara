@@ -1,0 +1,5 @@
+export * from './accionesGestionesTypes'
+export * from './modalGestionesTypes'
+export * from './cardGestionType'
+export * from './gestionCRUDType'
+export * from './modalClonarGestionesTypes'

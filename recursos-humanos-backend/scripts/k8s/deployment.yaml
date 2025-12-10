@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: recursos-humanos-backend-testing
+    app.kubernetes.io/instance: recursos-humanos-backend
+    version: 0.1.0
+  name: recursos-humanos-backend-testing-deploy
+  namespace: testing
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: recursos-humanos-backend-testing
+      version: 0.1.0
+  template:
+    metadata:
+      annotations:
+        timestamp: '2023-09-29 13:17:30.237725379 +0000 UTC m=+0.031841015'
+        vault.hashicorp.com/agent-inject: 'true'
+        vault.hashicorp.com/agent-inject-secret-credentials.txt: >-
+          upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-backend/k8s
+        vault.hashicorp.com/agent-inject-secret-env.txt: >-
+          upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-backend/k8s
+        vault.hashicorp.com/agent-inject-secret-vars.sh: >-
+          upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-backend/k8s
+        vault.hashicorp.com/agent-inject-template-credentials.txt: >
+          {{- with secret
+          "upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-backend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          export {{ $k }}='{{ $v }}'
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/agent-inject-template-env.txt: >
+          {{- with secret
+          "upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-backend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          {{ $k }}={{ $v }}
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/agent-inject-template-vars.sh: >
+          #!/bin/sh
+
+          echo vars
+
+          {{- with secret
+          "upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-backend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          echo "export {{ $k }}='{{ $v }}'"
+
+          export {{ $k }}='{{ $v }}'
+
+          echo "{{ $k }}={{ $v }}" >> /home/node/app/.env
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/auth-path: auth/k8s-59-test-testing
+        vault.hashicorp.com/log-level: debug
+        vault.hashicorp.com/role: k8s-59-test-testing-role
+      labels:
+        app: recursos-humanos-backend-testing
+        version: 0.1.0
+    spec:
+      containers:
+        - command:
+            - sh
+            - '-c'
+            - sh /vault/secrets/vars.sh &&  node dist/src/main
+          env:
+            - name: TZ
+              value: America/La_Paz
+          image: >-
+            hub.upat.agetic.gob.bo/recursos-humanos/recursos-humanos-backend:83d19168
+          imagePullPolicy: Always
+          name: recursos-humanos-backend-testing
+          ports:
+            - containerPort: 3000
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 500Mi
+            requests:
+              cpu: 100m
+              memory: 200Mi
+          volumeMounts:
+            - mountPath: /mnt/recursos-humanos
+              name: nfs-volume
+            - mountPath: /etc/profile.d
+              name: share-volume
+            - mountPath: /tmp
+              name: varlog
+        - args:
+            - '-config.file=/etc/promtail/promtail-config.yaml'
+          image: 'grafana/promtail:latest'
+          name: promtail
+          volumeMounts:
+            - mountPath: /etc/promtail
+              name: promtail-config
+            - mountPath: /var/log
+              name: varlog
+            - mountPath: /var/lib/docker/containers
+              name: varlibdockercontainers
+              readOnly: true
+      imagePullSecrets:
+        - name: recursos-humanos-backend-testing-harbor
+      serviceAccountName: vault-testing-serviceaccount
+      volumes:
+        - name: nfs-volume
+          nfs:
+            path: /mnt/nfsshare/k8s-59-test/recursos-humanos/testing/nfs/
+            server: 10.101.27.28
+        - emptyDir: {}
+          name: share-volume
+        - configMap:
+            name: promtail-recursos-humanos-backend-testing-configmap
+          name: promtail-config
+        - emptyDir: {}
+          name: varlog
+        - emptyDir: {}
+          name: varlibdockercontainers

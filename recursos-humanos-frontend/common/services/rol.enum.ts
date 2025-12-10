@@ -1,0 +1,6 @@
+export enum RolEnum {
+  ADMINISTRADOR = 'ADMINISTRADOR',
+  RRHH = 'RRHH',
+  USUARIO = 'USUARIO',
+  TECNICO = 'TECNICO',
+}

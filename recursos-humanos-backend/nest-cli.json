@@ -1,0 +1,16 @@
+{
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "root": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "plugins": ["@nestjs/swagger/plugin"],
+    "assets": [
+      {
+        "include": "**/*.{png,conf,csv,odt,ods,docx}",
+        "outDir": "dist/src",
+        "watchAssets": true
+      }
+    ]
+  }
+}

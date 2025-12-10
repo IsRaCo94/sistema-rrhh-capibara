@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: recursos-humanos-frontend-testing
+    app.kubernetes.io/instance: recursos-humanos-frontend
+    version: 0.1.0
+  name: recursos-humanos-frontend-testing-deploy
+  namespace: testing
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: recursos-humanos-frontend-testing
+      version: 0.1.0
+  template:
+    metadata:
+      annotations:
+        timestamp: '2023-09-29 13:30:45.338467804 +0000 UTC m=+0.030651728'
+        vault.hashicorp.com/agent-inject: 'true'
+        vault.hashicorp.com/agent-inject-secret-credentials.txt: >-
+          upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-frontend/k8s
+        vault.hashicorp.com/agent-inject-secret-env.txt: >-
+          upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-frontend/k8s
+        vault.hashicorp.com/agent-inject-secret-vars.sh: >-
+          upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-frontend/k8s
+        vault.hashicorp.com/agent-inject-template-credentials.txt: >
+          {{- with secret
+          "upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-frontend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          export {{ $k }}='{{ $v }}'
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/agent-inject-template-env.txt: >
+          {{- with secret
+          "upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-frontend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          {{ $k }}={{ $v }}
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/agent-inject-template-vars.sh: >
+          #!/bin/sh
+
+          echo vars
+
+          {{- with secret
+          "upat_v2/k8s-59-test/control-registro-personal/recursos-humanos/testing/recursos-humanos-frontend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          echo "export {{ $k }}='{{ $v }}'"
+
+          export {{ $k }}='{{ $v }}'
+
+          echo "{{ $k }}={{ $v }}" >> /home/node/app/.env
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/auth-path: auth/k8s-59-test-testing
+        vault.hashicorp.com/log-level: debug
+        vault.hashicorp.com/role: k8s-59-test-testing-role
+      labels:
+        app: recursos-humanos-frontend-testing
+        version: 0.1.0
+    spec:
+      containers:
+        - command:
+            - sh
+            - '-c'
+            - >-
+              sh /vault/secrets/vars.sh && source /vault/secrets/credentials.txt
+              &&  node server.js
+          env:
+            - name: TZ
+              value: America/La_Paz
+          image: >-
+            hub.upat.agetic.gob.bo/recursos-humanos/recursos-humanos-frontend:790e38c2
+          imagePullPolicy: Always
+          name: recursos-humanos-frontend-testing
+          ports:
+            - containerPort: 3000
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 600Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          volumeMounts:
+            - mountPath: /etc/profile.d
+              name: share-volume
+      imagePullSecrets:
+        - name: recursos-humanos-frontend-testing-harbor
+      serviceAccountName: vault-testing-serviceaccount
+      volumes:
+        - emptyDir: {}
+          name: share-volume

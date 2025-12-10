@@ -1,0 +1,2744 @@
+openapi: 3.0.0
+info:
+  title: Sistema de Organigramas - Wara
+  version: '1.0'
+  description: Sistema para la administración de organigramas institucionales
+  contact:
+    name: agetic@agetic.gob.bo
+servers:
+  - url: http://localhost:3000/api/
+paths:
+  /estado:
+    get:
+      operationId: AppController_verificarEstado
+      summary: API para obtener el estado de la aplicación
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Estado
+  /autorizacion/politicas:
+    post:
+      operationId: AuthorizationController_crearPolitica
+      summary: API para crear una nueva política
+      parameters: []
+      requestBody:
+        required: true
+        description: Crear nueva política
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PoliticaDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Autorización
+      security:
+        - bearer: []
+    patch:
+      operationId: AuthorizationController_actualizarPolitica
+      summary: API para actualizar una nueva política
+      parameters:
+        - name: sujeto
+          required: true
+          in: query
+          example: ADMINISTRADOR
+          schema:
+            type: string
+        - name: objeto
+          required: true
+          in: query
+          example: /admin/parametros
+          schema:
+            type: string
+        - name: accion
+          required: true
+          in: query
+          example: create|update|delete|read
+          schema:
+            type: string
+        - name: app
+          required: true
+          in: query
+          example: frontend
+          schema:
+            type: string
+        - name: id
+          required: true
+          in: query
+          schema: {}
+      requestBody:
+        required: true
+        description: Actualizar política
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PoliticaDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autorización
+      security:
+        - bearer: []
+    get:
+      operationId: AuthorizationController_listarPoliticas
+      summary: API para obtener el listado de politicas
+      parameters:
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+        - required: false
+          name: limite
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - required: false
+          name: pagina
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - required: false
+          name: filtro
+          in: query
+          schema:
+            type: string
+        - required: false
+          name: ordenRaw
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autorización
+      security:
+        - bearer: []
+    delete:
+      operationId: AuthorizationController_eliminarPolitica
+      summary: API para eliminar una política
+      parameters:
+        - name: sujeto
+          required: true
+          in: query
+          example: ADMINISTRADOR
+          schema:
+            type: string
+        - name: objeto
+          required: true
+          in: query
+          example: /admin/parametros
+          schema:
+            type: string
+        - name: accion
+          required: true
+          in: query
+          example: create|update|delete|read
+          schema:
+            type: string
+        - name: app
+          required: true
+          in: query
+          example: frontend
+          schema:
+            type: string
+        - name: id
+          required: true
+          in: query
+          schema: {}
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autorización
+      security:
+        - bearer: []
+  /autorizacion/permisos:
+    get:
+      operationId: AuthorizationController_obtenerRoles
+      summary: API para obtener las politicas definidas en formato CASBIN
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autorización
+      security:
+        - bearer: []
+  /autorizacion/roles:
+    get:
+      operationId: RolController_listar
+      summary: API para obtener el listado de Roles
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Roles
+      security:
+        - bearer: []
+    post:
+      operationId: RolController_crear
+      summary: API para crear un rol
+      parameters: []
+      requestBody:
+        required: true
+        description: new Rol
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearRolDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Roles
+      security:
+        - bearer: []
+  /autorizacion/roles/todos:
+    get:
+      operationId: RolController_listarTodos
+      summary: API para obtener el listado de todos los Roles
+      parameters:
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Roles
+      security:
+        - bearer: []
+  /autorizacion/roles/{id}:
+    patch:
+      operationId: RolController_actualizar
+      summary: API para actualizar un rol
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: new Rol
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarRolDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Roles
+      security:
+        - bearer: []
+  /autorizacion/roles/{id}/activacion:
+    patch:
+      operationId: RolController_activar
+      summary: API para activar un rol
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Roles
+      security:
+        - bearer: []
+  /autorizacion/roles/{id}/inactivacion:
+    patch:
+      operationId: RolController_inactivar
+      summary: API para inactivar un rol
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Roles
+      security:
+        - bearer: []
+  /autorizacion/roles/generacion-token:
+    get:
+      operationId: RolController_listarRolesValidosParaGeneracionDeToken
+      summary: API para obtener el listado de todos los Roles
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Roles
+      security:
+        - bearer: []
+  /autorizacion/modulos:
+    get:
+      operationId: ModuloController_listar
+      summary: API para obtener el listado de Módulos
+      parameters:
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Módulos
+      security:
+        - bearer: []
+    post:
+      operationId: ModuloController_crear
+      summary: API para crear un Módulo
+      parameters: []
+      requestBody:
+        required: true
+        description: new Modulo
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearModuloDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Módulos
+      security:
+        - bearer: []
+    delete:
+      operationId: ModuloController_eliminar
+      summary: API para eliminar un Módulo
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Módulos
+      security:
+        - bearer: []
+  /autorizacion/modulos/{id}:
+    patch:
+      operationId: ModuloController_actualizar
+      summary: API para actualizar un Módulo
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Modulo
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarModuloDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Módulos
+      security:
+        - bearer: []
+  /autorizacion/modulos/{id}/activacion:
+    patch:
+      operationId: ModuloController_activar
+      summary: API para activar un Módulo
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Módulos
+      security:
+        - bearer: []
+  /autorizacion/modulos/{id}/inactivacion:
+    patch:
+      operationId: ModuloController_inactivar
+      summary: API para inactivar un Módulo
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Módulos
+      security:
+        - bearer: []
+  /auth:
+    post:
+      operationId: AuthenticationController_login
+      summary: API para autenticación con usuario y contraseña
+      parameters: []
+      requestBody:
+        required: true
+        description: Autenticación de usuarios
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Autenticación
+  /cambiarRol:
+    patch:
+      operationId: AuthenticationController_changeRol
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CambioRolDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autenticación
+      security:
+        - bearer: []
+  /ciudadania-auth:
+    get:
+      operationId: AuthenticationController_loginCiudadania
+      summary: API para autenticación con ciudadania digital
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autenticación
+  /ciudadania-autorizar:
+    get:
+      operationId: AuthenticationController_loginCiudadaniaCallback
+      summary: API para autorización con ciudadania digital
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autenticación
+  /logout:
+    get:
+      operationId: AuthenticationController_logoutCiudadania
+      summary: API para logout digital
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Autenticación
+      security:
+        - bearer: []
+  /generar-token-rol:
+    post:
+      operationId: AuthenticationController_generarTokenConRol
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneraTokenRolDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Autenticación
+  /token:
+    post:
+      operationId: RefreshTokensController_getAccessToken
+      summary: API que actualiza el token de acceso usando un refresh token
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Refresh Token
+  /{id}:
+    delete:
+      operationId: RefreshTokensController_eliminarRefreshToken
+      summary: API que elimina el refresh token
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Refresh Token
+      security:
+        - bearer: []
+  /usuarios:
+    get:
+      operationId: UsuarioController_listar
+      summary: API para obtener el listado de usuarios
+      parameters:
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+    post:
+      operationId: UsuarioController_crear
+      summary: API para crear un nuevo usuario
+      parameters: []
+      requestBody:
+        required: true
+        description: new Usuario
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearUsuarioDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/cuenta/perfil:
+    get:
+      operationId: UsuarioController_obtenerPerfil
+      summary: Obtiene la información del perfil del usuario
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/crear-cuenta:
+    post:
+      operationId: UsuarioController_crearUsuario
+      summary: API para crear una nueva Cuenta
+      parameters: []
+      requestBody:
+        required: true
+        description: Nueva cuenta de usuario
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearUsuarioDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Usuarios
+  /usuarios/recuperar:
+    post:
+      operationId: UsuarioController_recuperarCuenta
+      summary: API para recuperar una Cuenta
+      parameters: []
+      requestBody:
+        required: true
+        description: Cuenta
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecuperarCuentaDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Usuarios
+  /usuarios/validar-recuperar:
+    post:
+      operationId: UsuarioController_validarRecuperarCuenta
+      summary: API para validar recuperación una Cuenta
+      parameters: []
+      requestBody:
+        required: true
+        description: Cuenta
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidarRecuperarCuentaDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Usuarios
+  /usuarios/cuenta/activacion:
+    patch:
+      operationId: UsuarioController_activarCuenta
+      summary: API para activar una Cuenta
+      parameters: []
+      requestBody:
+        required: true
+        description: Cuenta
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivarCuentaDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+  /usuarios/cuenta/nueva-contrasena:
+    patch:
+      operationId: UsuarioController_nuevaContrasena
+      summary: API para nueva Contraseña
+      parameters: []
+      requestBody:
+        required: true
+        description: Cuenta
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NuevaContrasenaDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+  /usuarios/cuenta/ciudadania:
+    post:
+      operationId: UsuarioController_crearConCiudadania
+      summary: API para crear un nuevo usuario relacionado con Ciudadanía Digital
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearUsuarioCiudadaniaDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/{id}/activacion:
+    patch:
+      operationId: UsuarioController_activar
+      summary: Activa un usuario
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/{id}/inactivacion:
+    patch:
+      operationId: UsuarioController_inactivar
+      summary: Inactiva un usuario
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/cuenta/contrasena:
+    patch:
+      operationId: UsuarioController_actualizarContrasena
+      summary: Actualiza la contrasena de un usuario authenticado
+      parameters: []
+      requestBody:
+        required: true
+        description: new Rol
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarContrasenaDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/{id}/restauracion:
+    patch:
+      operationId: UsuarioController_restaurarContrasena
+      summary: API para restaurar la contraseña de un usuario
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/{id}/reenviar:
+    patch:
+      operationId: UsuarioController_reenviarCorreoActivacion
+      summary: API para reenviar Correo Activación
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/{id}:
+    patch:
+      operationId: UsuarioController_actualizarDatos
+      summary: Actualiza datos de un usuario
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Usuario
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarUsuarioRolDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+      security:
+        - bearer: []
+  /usuarios/cuenta/desbloqueo:
+    get:
+      operationId: UsuarioController_desbloquearCuenta
+      summary: Desbloquea una cuenta bloqueada por muchos intentos fallidos
+      parameters:
+        - example: a9d1a5cc-4590-5c67-a0b2-a4b37b862802
+          name: id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+  /usuarios/test/codigo/{id}:
+    get:
+      operationId: UsuarioController_obtenerCodigo
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Usuarios
+  /admin/entidades:
+    post:
+      operationId: EntidadController_crearEntidad
+      summary: API para crear una entidad
+      parameters: []
+      requestBody:
+        required: true
+        description: Datos de la Entidad a Crear
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CrearEntidadDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Entidades
+      security:
+        - bearer: []
+  /admin/entidades/verificar:
+    get:
+      operationId: EntidadController_buscarEntidadConfigurada
+      summary: API para verificar una entidad
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Entidades
+      security:
+        - bearer: []
+  /admin/entidades/{id}:
+    patch:
+      operationId: EntidadController_actualizarEntidadConfig
+      summary: API para actualizar la entidad
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '1'
+          description: id de la Entidad
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Regional a Actualizar
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditarEntidadDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Entidades
+      security:
+        - bearer: []
+  /parametros:
+    get:
+      operationId: ParametroController_listar
+      summary: API para obtener el listado de parámetros
+      parameters:
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Parámetros
+      security:
+        - bearer: []
+    post:
+      operationId: ParametroController_crear
+      summary: API para crear un nuevo parámetro
+      parameters: []
+      requestBody:
+        required: true
+        description: new Parametro
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearParametroDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Parámetros
+      security:
+        - bearer: []
+  /parametros/{grupo}/listado:
+    get:
+      operationId: ParametroController_listarPorGrupo
+      summary: API para obtener el listado de parámetros por grupo
+      parameters:
+        - name: grupo
+          required: true
+          in: path
+          example: TD
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Parámetros
+      security:
+        - bearer: []
+  /parametros/{id}:
+    patch:
+      operationId: ParametroController_actualizar
+      summary: API para actualizar un parámetro
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: new Rol
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarParametroDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Parámetros
+      security:
+        - bearer: []
+  /parametros/{id}/activacion:
+    patch:
+      operationId: ParametroController_activar
+      summary: API para activar un parámetro
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Parámetros
+      security:
+        - bearer: []
+  /parametros/{id}/inactivacion:
+    patch:
+      operationId: ParametroController_inactivar
+      summary: API para inactivar un parámetro
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Parámetros
+      security:
+        - bearer: []
+  /admin/gestiones:
+    get:
+      operationId: GestionController_listar
+      summary: API para listar todas las getiones
+      parameters:
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: periodo
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: estado
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: idGestion
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+    post:
+      operationId: GestionController_crear
+      summary: API para crear una nueva gestion
+      parameters: []
+      requestBody:
+        required: true
+        description: Datos de gestion
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearGestionDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/escalas-salariales:
+    get:
+      operationId: GestionController_listarEscalasSalariales
+      summary: API para listar escalas salariales por gestion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: nivelSalarial
+          required: false
+          in: query
+          schema:
+            type: number
+        - name: cargo
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: haberMensual
+          required: false
+          in: query
+          schema:
+            type: number
+        - name: frecuencia
+          required: false
+          in: query
+          schema:
+            type: number
+        - name: estado
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: idGestion
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+    post:
+      operationId: GestionController_crearEscalaSalarial
+      summary: API para crear una nueva escala salarial para una gestion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Datos de Escala Salarial
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearEscalaSalarialDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/escalas-salariales/{idEscalaSalarial}:
+    patch:
+      operationId: GestionController_actualizarEscalaSalarial
+      summary: API para actualizar una escala salarial de una gestion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idEscalaSalarial
+          required: true
+          in: path
+          description: id de la escala salarial
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Escala salarial a Actualizar
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarEscalaSalarialDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/escalas-salariales/{idEscalaSalarial}/cambiar-estado:
+    patch:
+      operationId: GestionController_cambiarEstadoEscalaSalarial
+      summary: API para cambiar el estado de una escala salarial
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idEscalaSalarial
+          required: true
+          in: path
+          description: id de la escala salarial
+          example: '1'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/organigrama:
+    get:
+      operationId: GestionController_listarUnidadesOrganizacionales
+      summary: API para listar unidades en tabla
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+    post:
+      operationId: GestionController_crearUnidadOrganizacional
+      summary: API para crear una nueva unidad organizacional en una gestion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Datos de Unidad Organizacional
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearUnidadOrganizacionalDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{idGestion}/organigrama/{idUnidadOrganizacional}:
+    patch:
+      operationId: GestionController_actualizarUnidadOrganizacional
+      summary: API para actualizar una unidad organizacional de una gestion
+      parameters:
+        - name: idGestion
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: idUnidadOrganizacional
+          required: true
+          in: path
+          description: id de la unidad organizacional
+          example: '1'
+          schema:
+            type: string
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema: {}
+      requestBody:
+        required: true
+        description: Unidad organizacional a Actualizar
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarUnidadOrganizacionalDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/organigrama/{idUnidadOrganizacional}/cambiar-estado:
+    patch:
+      operationId: GestionController_cambiarEstadoUnidadOrganizacional
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: idUnidadOrganizacional
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/organigrama/unidades:
+    get:
+      operationId: GestionController_listarUnidades
+      summary: API para listar unidades sin relaciones ni filtros
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/organigrama/vista:
+    get:
+      operationId: GestionController_listarOrganigramasVista
+      summary: API para listar organigramas vista por gestion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/organigrama/{idUnidadOrganizacional}/puestos:
+    get:
+      operationId: GestionController_listarPuestos
+      summary: API para listar puestos por unidad organizacional
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idUnidadOrganizacional
+          required: true
+          in: path
+          description: id de la unidad organizacional
+          example: '1'
+          schema:
+            type: string
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+    post:
+      operationId: GestionController_crearPuesto
+      summary: API para crear un nuevo puesto en una unidad
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idUnidadOrganizacional
+          required: true
+          in: path
+          description: id de la unidad organizacional
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Datos del puesto
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearPuestoDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/organigrama/{idUnidadOrganizacional}/puestos/{idPuesto}:
+    patch:
+      operationId: GestionController_actualizarPuesto
+      summary: API para actualizar un puesto en una unidad
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idUnidadOrganizacional
+          required: true
+          in: path
+          description: id de la unidad organizacional
+          example: '1'
+          schema:
+            type: string
+        - name: idPuesto
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Puesto a Actualizar
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarPuestoDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/organigrama/{idUnidadOrganizacional}/puestos/{idPuesto}/cambiar-estado:
+    patch:
+      operationId: GestionController_cambiarEstadoPuesto
+      summary: API para cambiar el estado de un puesto
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idUnidadOrganizacional
+          required: true
+          in: path
+          description: id de la unidad organizacional
+          example: '1'
+          schema:
+            type: string
+        - name: idPuesto
+          required: true
+          in: path
+          description: id del puesto
+          example: '1'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/regionales:
+    get:
+      operationId: GestionController_listarRegionales
+      summary: API para listar regionales por gestion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+    post:
+      operationId: GestionController_crearRegional
+      summary: API para crear una nueva regional
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Datos de Regional
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearRegionalDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/regionales/{idRegional}:
+    patch:
+      operationId: GestionController_actualizarRegional
+      summary: API para actualizar una regional
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idRegional
+          required: true
+          in: path
+          description: id de la regional
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Regional a Actualizar
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearRegionalDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/regionales/{idRegional}/cambiar-estado:
+    patch:
+      operationId: GestionController_cambiarEstadoRegional
+      summary: API para cambiar el estado de una regional
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: idRegional
+          required: true
+          in: path
+          description: id de la regional
+          example: '1'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/regionales/colores:
+    get:
+      operationId: GestionController_listarColoresDisponibles
+      summary: API para listar colores disponibles
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/activacion:
+    patch:
+      operationId: GestionController_activar
+      summary: API para activar solamente una gestion y desactivar las otras
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '1'
+          description: id de la gestion
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/clonar:
+    post:
+      operationId: GestionController_clonar
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '12'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClonarGestionDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/cambio-color:
+    patch:
+      operationId: GestionController_cambioColorNacional
+      summary: API para activar solamente una gestion y desactivar las otras
+      parameters:
+        - name: id
+          required: true
+          in: path
+          example: '1'
+          description: id de la gestion
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ColorGestionNacionalDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{id}/niveles:
+    post:
+      operationId: GestionController_crearNivel
+      summary: API para crear un nuevo nivel
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Datos del nivel
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearNivelDto'
+      responses:
+        '201':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+    get:
+      operationId: GestionController_listarNiveles
+      summary: API para listar niveles por gestion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+        - name: limite
+          required: false
+          in: query
+          schema:
+            minimum: 10
+            maximum: 50
+            type: number
+        - name: pagina
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: number
+        - name: filtro
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: ordenRaw
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: estado
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{idGestion}/niveles/{id}:
+    patch:
+      operationId: GestionController_actualizarNivel
+      summary: API para actualizar un puesto en una unidad
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: id del nivel
+          example: '1'
+          schema:
+            type: string
+        - name: idGestion
+          required: true
+          in: path
+          description: id de la gestion
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Puesto a Actualizar
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarPuestoDto'
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /admin/gestiones/{idGestion}/niveles/{id}/cambiar-estado:
+    patch:
+      operationId: GestionController_cambiarEstadoNivel
+      summary: API para cambiar el estado de un nivel
+      parameters:
+        - name: idGestion
+          required: true
+          in: path
+          description: id del nivel
+          example: '1'
+          schema:
+            type: string
+        - name: id
+          required: true
+          in: path
+          description: id del nivel
+          example: '1'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Gestiones
+      security:
+        - bearer: []
+  /sincronizacion/gestion:
+    get:
+      operationId: SincronizacionController_listarTodo
+      summary: >-
+        API para obtener el listado de gestiones con organigrama, escala
+        salarial y puesto
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Sincronizacion
+      security:
+        - bearer: []
+  /sincronizacion/version-gestion:
+    get:
+      operationId: SincronizacionController_obtenerVersionGestion
+      summary: >-
+        API para obtener la version actual de gestiones , organigrama, escala
+        salarial y puesto
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Sincronizacion
+      security:
+        - bearer: []
+  /sincronizacion/entidad:
+    get:
+      operationId: SincronizacionController_obtenerEntidad
+      summary: API para obtener la entidad activa
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - Sincronizacion
+      security:
+        - bearer: []
+tags: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    PoliticaDto:
+      type: object
+      properties:
+        sujeto:
+          type: string
+          example: ADMINISTRADOR
+        objeto:
+          type: string
+          example: /admin/parametros
+        accion:
+          type: string
+          example: create|update|delete|read
+        app:
+          type: string
+          example: frontend
+      required:
+        - sujeto
+        - objeto
+        - accion
+        - app
+    CrearRolDto:
+      type: object
+      properties:
+        rol:
+          type: string
+          example: CONSULTA
+        nombre:
+          type: string
+          example: Consulta
+        estado:
+          type: string
+          example: ACTIVO
+      required:
+        - rol
+        - nombre
+        - estado
+    ActualizarRolDto:
+      type: object
+      properties:
+        rol:
+          type: string
+          example: ADMINISTRADOR
+        nombre:
+          type: string
+          example: Administrador
+        estado:
+          type: string
+          example: ACTIVO
+      required:
+        - rol
+        - nombre
+        - estado
+    PropiedadesDto:
+      type: object
+      properties:
+        icono:
+          type: string
+          example: dashboard
+        descripcion:
+          type: string
+          example: Módulo de estadísticas
+        orden:
+          type: number
+          example: 7
+      required:
+        - icono
+        - descripcion
+        - orden
+    CrearModuloDto:
+      type: object
+      properties:
+        label:
+          type: string
+          example: Estadísticas
+        url:
+          type: string
+          example: /admin/estadisticas
+        nombre:
+          type: string
+          example: Estadísticas
+        propiedades:
+          $ref: '#/components/schemas/PropiedadesDto'
+        estado:
+          type: string
+          example: ACTIVO
+      required:
+        - label
+        - url
+        - nombre
+        - propiedades
+        - estado
+    ActualizarModuloDto:
+      type: object
+      properties:
+        label:
+          type: string
+          example: Trámites
+        url:
+          type: string
+          example: /admin/tramites
+        nombre:
+          type: string
+          example: Módulo de trámites
+        propiedades:
+          $ref: '#/components/schemas/PropiedadesDto'
+        estado:
+          type: string
+          example: ACTIVO
+      required:
+        - label
+        - url
+        - nombre
+        - propiedades
+        - estado
+    AuthDto:
+      type: object
+      properties:
+        usuario:
+          type: string
+          example: RECURSOS_HUMANOS
+          description: Usuario
+        contrasena:
+          type: string
+          example: MTIz
+          description: Contraseña
+      required:
+        - usuario
+        - contrasena
+    CambioRolDto:
+      type: object
+      properties:
+        idRol:
+          type: string
+          example: '1'
+      required:
+        - idRol
+    GeneraTokenRolDto:
+      type: object
+      properties: {}
+    TokenDto:
+      type: object
+      properties:
+        token:
+          type: string
+          example: ''
+      required:
+        - token
+    PersonaDto:
+      type: object
+      properties:
+        nroDocumento:
+          type: string
+          example: '4192299'
+        nombres:
+          type: string
+          example: MARIELA
+        primerApellido:
+          type: string
+          example: ALCAZAR
+        segundoApellido:
+          type: string
+          example: ALMARAZ
+        fechaNacimiento:
+          type: object
+          example: '2002-05-04'
+      required:
+        - nroDocumento
+        - nombres
+        - primerApellido
+        - segundoApellido
+        - fechaNacimiento
+    CrearUsuarioDto:
+      type: object
+      properties:
+        correoElectronico:
+          type: string
+          example: 123456@gmail.com
+        persona:
+          $ref: '#/components/schemas/PersonaDto'
+        roles:
+          example:
+            - '1'
+          type: array
+          items:
+            type: string
+      required:
+        - correoElectronico
+        - persona
+        - roles
+    RecuperarCuentaDto:
+      type: object
+      properties:
+        correoElectronico:
+          type: string
+          example: 123456@gmail.com
+      required:
+        - correoElectronico
+    ValidarRecuperarCuentaDto:
+      type: object
+      properties:
+        codigo:
+          type: string
+      required:
+        - codigo
+    ActivarCuentaDto:
+      type: object
+      properties:
+        codigo:
+          type: string
+      required:
+        - codigo
+    NuevaContrasenaDto:
+      type: object
+      properties:
+        codigo:
+          type: string
+        contrasenaNueva:
+          type: string
+      required:
+        - codigo
+        - contrasenaNueva
+    CrearUsuarioCiudadaniaDto:
+      type: object
+      properties:
+        usuario:
+          type: string
+          example: '123456'
+        estado:
+          type: string
+          example: ACTIVO
+        roles:
+          example:
+            - d5de12df-3cc3-5a58-a742-be24030482d8
+          type: array
+          items:
+            type: string
+        ciudadaniaDigital:
+          type: boolean
+          example: false
+      required:
+        - usuario
+        - estado
+        - roles
+        - ciudadaniaDigital
+    ActualizarContrasenaDto:
+      type: object
+      properties:
+        contrasenaActual:
+          type: string
+          example: contrasena
+        contrasenaNueva:
+          type: string
+          example: contrasena-nueva
+      required:
+        - contrasenaActual
+        - contrasenaNueva
+    ActualizarUsuarioRolDto:
+      type: object
+      properties:
+        persona:
+          allOf:
+            - $ref: '#/components/schemas/PersonaDto'
+        correoElectronico:
+          type: object
+          example: asdfg123@gmail.com
+        roles:
+          example:
+            - '3'
+          type: array
+          items:
+            type: string
+      required:
+        - persona
+        - correoElectronico
+        - roles
+    CrearEntidadDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+          description: Nombre de la Entidad
+          example: >-
+            AGENCIA DE GOBIERNO ELECTRONICO Y TECNOLOGIAS DE INFORMACION Y
+            COMUNICACION
+        sigla:
+          type: string
+          description: sigla de la Entidad
+          example: AGETIC
+        nit:
+          type: string
+          description: Nit de la Entidad
+          example: '97123123'
+        correoElectronico:
+          type: string
+          description: correo de la Entidad
+          example: agetic@agetic.gob.bo
+        telefono:
+          type: string
+          description: telefono de la Entidad
+          example: '71231123'
+        direccion:
+          type: string
+          description: Direccion de la Entidad
+          example: >-
+            Sopocachi Calle Pedro Salazar N° 631, esquina Andrés Muñoz. Edificio
+            del Fondo Nacional de Desarrollo Regional (FNDR) Pisos 3, 4 y 5
+        codigoEntidad:
+          type: string
+          description: codigo de la Entidad
+          example: '781'
+        idOrganigrama:
+          type: string
+          description: Id del organigrama
+          example: '1'
+        codigoOrganismo:
+          type: string
+          description: Codigo del organismo
+          example: '111'
+        organismo:
+          type: string
+          description: Nombre del organismo
+          example: TESORO GENERAL DE LA NACION
+        codigoFuente:
+          type: string
+          description: Codigo de la fuente
+          example: '41'
+        fuente:
+          type: string
+          description: Nombre de la fuente
+          example: TRANSFERENCIA T.G.N
+      required:
+        - nombre
+        - sigla
+        - nit
+        - correoElectronico
+        - telefono
+        - direccion
+        - codigoEntidad
+        - idOrganigrama
+        - codigoOrganismo
+        - organismo
+        - codigoFuente
+        - fuente
+    EditarEntidadDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+          description: Nombre de la Entidad
+          example: >-
+            AGENCIA DE GOBIERNO ELECTRONICO Y TECNOLOGIAS DE INFORMACION Y
+            COMUNICACION
+        sigla:
+          type: string
+          description: sigla de la Entidad
+          example: AGETIC
+        nit:
+          type: string
+          description: Nit de la Entidad
+          example: '97123123'
+        correoElectronico:
+          type: string
+          description: correo de la Entidad
+          example: agetic@agetic.gob.bo
+        telefono:
+          type: string
+          description: telefono de la Entidad
+          example: '71231123'
+        direccion:
+          type: string
+          description: Direccion de la Entidad
+          example: >-
+            Sopocachi Calle Pedro Salazar N° 631, esquina Andrés Muñoz. Edificio
+            del Fondo Nacional de Desarrollo Regional (FNDR) Pisos 3, 4 y 5
+        codigoEntidad:
+          type: string
+          description: codigo de la Entidad
+          example: '781'
+        codigoOrganismo:
+          type: string
+          description: Codigo del organismo
+          example: '111'
+        organismo:
+          type: string
+          description: Nombre del organismo
+          example: TESORO GENERAL DE LA NACION
+        codigoFuente:
+          type: string
+          description: Codigo de la fuente
+          example: '41'
+        fuente:
+          type: string
+          description: Nombre de la fuente
+          example: TRANSFERENCIA T.G.N
+      required:
+        - nombre
+        - sigla
+        - nit
+        - correoElectronico
+        - telefono
+        - direccion
+        - codigoEntidad
+        - codigoOrganismo
+        - organismo
+        - codigoFuente
+        - fuente
+    CrearParametroDto:
+      type: object
+      properties:
+        codigo:
+          type: string
+          example: TD-CI
+        nombre:
+          type: string
+          example: Cédula de identidad
+        grupo:
+          type: string
+          example: CD
+        descripcion:
+          type: string
+          example: Cédula de identidad
+        estado:
+          type: string
+          example: ACTIVO
+      required:
+        - codigo
+        - nombre
+        - grupo
+        - descripcion
+        - estado
+    ActualizarParametroDto:
+      type: object
+      properties:
+        codigo:
+          type: string
+          example: TD-CI
+        nombre:
+          type: string
+          example: Cédula de identidad
+        grupo:
+          type: string
+          example: CD
+        descripcion:
+          type: string
+          example: Cédula de identidad
+        estado:
+          type: string
+          example: ACTIVO
+      required:
+        - codigo
+        - nombre
+        - grupo
+        - descripcion
+        - estado
+    CrearEscalaSalarialDto:
+      type: object
+      properties:
+        nivelSalarial:
+          type: number
+          description: Nivel Salarial a crear
+          example: 1
+        cargo:
+          type: string
+          description: Cargo a crear
+          example: JEFE DE UNIDAD I
+        haberMensual:
+          type: number
+          description: Haber mensual a crear
+          example: 20.121
+        frecuencia:
+          type: number
+          description: Frecuencia a crear
+          example: 4
+        idGestion:
+          type: string
+          description: Gestion
+          example: '1'
+      required:
+        - nivelSalarial
+        - cargo
+        - haberMensual
+        - frecuencia
+        - idGestion
+    ActualizarEscalaSalarialDto:
+      type: object
+      properties:
+        nivelSalarial:
+          type: number
+          description: Nivel salarial a crear
+          example: 1
+        cargo:
+          type: string
+          description: Cargo a crear
+          example: JEFE DE UNIDAD I
+        haberMensual:
+          type: number
+          description: Haber Mensual a crear
+          example: 20.121
+        frecuencia:
+          type: number
+          description: Haber Mensual a crear
+          example: 4
+        idGestion:
+          type: string
+          description: Gestion
+          example: '1'
+      required:
+        - nivelSalarial
+        - cargo
+        - haberMensual
+        - frecuencia
+        - idGestion
+    CrearUnidadOrganizacionalDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+          description: Nombre del organismo a crear
+          example: >-
+            Agencia de Gobierno Electrónico y Tecnologías de Información y
+            Comunicación
+          maxLength: 80
+        sigla:
+          type: string
+          description: Sigla del organismo a crear
+          example: AGECTIC
+          maxLength: 15
+        idOrganismoPadre:
+          type: string
+          description: Id del organismo padre
+          example: '1'
+        idRegional:
+          type: string
+          description: Id de la regional a la que pertenece la unidad
+          example: '1'
+        idNivel:
+          type: string
+          description: Id del nivel de la unidad
+          example: '1'
+        idGestion:
+          type: string
+          description: Id del organigrama al que pertenece la gestion
+          example: '1'
+        esUnidadRecursosHumanos:
+          type: boolean
+          description: Activar como unidad de recusos humanos
+      required:
+        - nombre
+        - sigla
+        - idOrganismoPadre
+        - idRegional
+        - idNivel
+        - idGestion
+        - esUnidadRecursosHumanos
+    ActualizarUnidadOrganizacionalDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID de la unidad o area
+          example: '1'
+        nombre:
+          type: string
+          description: Nombre de la unidad o area
+          example: Unidad de transparencia
+        sigla:
+          type: string
+          description: Nombre de la unidad o area
+          example: Unidad de transparencia
+        idOrganismoPadre:
+          type: string
+          description: ID de la unidad o area de la que depende
+          example: '1'
+        idRegional:
+          type: string
+          description: ID de la regional de la que depende
+          example: '1'
+        idGestion:
+          type: string
+          description: ID de la gestion
+          example: '1'
+        idNivel:
+          type: string
+          description: Id del nivel de la unidad
+          example: '1'
+      required:
+        - id
+        - nombre
+        - sigla
+        - idOrganismoPadre
+        - idRegional
+        - idGestion
+        - idNivel
+    CrearPuestoDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+          description: Nombre del puesto
+          example: DIRECTOR GENERAL EJECUTIVO
+          minLength: 3
+          maxLength: 150
+        idEscalaSalarial:
+          type: string
+          description: Escala salarial
+          example: '1'
+      required:
+        - nombre
+        - idEscalaSalarial
+    ActualizarPuestoDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+          description: Nombre del puesto
+          example: DIRECTOR GENERAL EJECUTIVO
+          minLength: 3
+          maxLength: 150
+        idEscalaSalarial:
+          type: string
+          description: Escala salarial
+          example: '1'
+      required:
+        - nombre
+        - idEscalaSalarial
+    CrearRegionalDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+          description: Nombre de la Regional a crear
+          example: Regional Tarija
+          minLength: 3
+          maxLength: 150
+        sigla:
+          type: string
+          description: Sigla de la regional a crear
+          example: TJA
+          minLength: 1
+          maxLength: 20
+        color:
+          type: string
+          description: Color que distingue a la regional a crear
+          example: '#FF0000'
+          maxLength: 7
+        idGestion:
+          type: string
+          description: Relacion con gestion
+          example: '1'
+      required:
+        - nombre
+        - sigla
+        - color
+        - idGestion
+    CrearGestionDto:
+      type: object
+      properties:
+        version:
+          type: number
+          description: Version a actualizar
+          example: 1
+        periodo:
+          type: string
+          description: Gestion a crear
+          example: '2024'
+        tipo:
+          type: string
+          description: TIPO ENTIDAD
+          example: NACIONAL
+      required:
+        - version
+        - periodo
+        - tipo
+    ClonarGestionDto:
+      type: object
+      properties:
+        periodo:
+          type: string
+          description: Gestion a clonar
+          example: '2024'
+        clonarTodo:
+          type: boolean
+          description: Opción a clonar todo
+          example: true
+        clonarOrganigrama:
+          type: boolean
+          description: Opción a clonar organigrama
+          example: true
+        clonarEscalaSalarial:
+          type: boolean
+          description: Opción a clonar escala salarial
+          example: true
+        clonarPuestos:
+          type: boolean
+          description: Opción a clonar puestos
+          example: true
+      required:
+        - periodo
+        - clonarTodo
+        - clonarOrganigrama
+        - clonarEscalaSalarial
+        - clonarPuestos
+    ColorGestionNacionalDto:
+      type: object
+      properties:
+        color:
+          type: string
+          description: Color que distingue a la regional
+          example: '#FF0000'
+      required:
+        - color
+    CrearNivelDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+          description: Nombre del nivel a crear
+          example: Nivel Inicial
+          minLength: 3
+          maxLength: 100
+        grado:
+          type: number
+          description: Id de la gestion
+          example: '1'
+      required:
+        - nombre
+        - grado

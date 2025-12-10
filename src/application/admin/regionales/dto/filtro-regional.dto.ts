@@ -1,0 +1,15 @@
+import { Transform } from 'class-transformer'
+import { ApiPropertyOptional } from '@nestjs/swagger'
+import { PaginacionQueryDto } from 'src/common/dto/paginacion-query.dto'
+
+export class FiltrosRegionalDto extends PaginacionQueryDto {
+  @Transform(({ value }) => (value ? value.split(',') : null))
+  @ApiPropertyOptional()
+  readonly nombre?: string
+
+  @ApiPropertyOptional()
+  readonly sigla?: string
+
+  @ApiPropertyOptional()
+  readonly estado?: string
+}
